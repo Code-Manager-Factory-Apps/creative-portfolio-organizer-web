@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#faf8f5">
   <meta name="description" content="Creative Portfolio Organizer — organize, caption, lay out, export, and peer-sync poems, digital art, audio, and PDFs offline.">
   <title>Folio — Creative Portfolio Organizer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none'%3E%3Crect x='2' y='2' width='22' height='22' rx='5' fill='%23faf8f5' stroke='%231c1917' stroke-width='1.75'/%3E%3Cpath d='M7 9.5h12M7 13.5h8M7 17.5h5' stroke='%231c1917' stroke-width='1.75' stroke-linecap='round'/%3E%3Ccircle cx='18.5' cy='17' r='2.4' fill='%23c45d3e'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -85,7 +86,7 @@
                 <span class="badge">Offline AI</span>
               </div>
               <p class="panel-card__desc">Drop images, audio, poems, markdown, PDFs, or an entire folder. Everything stays on your device.</p>
-              <div class="import-dropzone" id="studio-import-zone" tabindex="0" role="button" aria-label="Drop files here or choose files to import">
+              <div class="import-dropzone" id="studio-import-zone" data-import-zone tabindex="0" role="button" aria-label="Drop files here or choose files to import">
                 <svg class="import-dropzone__icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
                   <path d="M14 18V6m0 0l-4.5 4.5M14 6l4.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M4.5 17.5v3a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
@@ -104,7 +105,7 @@
                 <li class="collection-pill is-active">
                   <span class="collection-pill__dot" style="background:#c45d3e"></span>
                   <span class="collection-pill__name">All Works</span>
-                  <span class="collection-pill__count">9</span>
+                  <span class="collection-pill__count">0</span>
                 </li>
               </ul>
             </div>
@@ -130,7 +131,7 @@
                 <p class="studio-subheading">Auto-categorize, edit captions, reorder works, and preview your portfolio.</p>
               </div>
               <div class="studio-toolbar__actions">
-                <button type="button" class="btn-secondary" id="studio-theme-toggle-btn">Toggle Dark Mode</button>
+                <button type="button" class="btn-secondary" id="studio-theme-toggle-btn" data-theme-choice="dark">Switch to Dark Mode</button>
               </div>
             </div>
 
@@ -167,7 +168,7 @@
 
     <!-- Mobile Bottom Navigation (<= 768px, >= 44px targets) -->
     <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
-      <button type="button" class="mobile-nav__btn is-active" data-mobile-action="studio">
+      <button type="button" class="mobile-nav__btn is-active" data-mobile-action="studio" aria-current="page">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
           <rect x="2.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
           <rect x="11.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
