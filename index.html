@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" style="--accent:#c45d3e;--accent-soft:rgba(196,93,62,0.14)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f5">
+  <meta name="description" content="Creative Portfolio Organizer — organize, caption, lay out, export, and peer-sync poems, digital art, audio, and PDFs offline.">
+  <title>Folio — Creative Portfolio Organizer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" data-mode="studio">
+    <!-- Top Navigation Bar -->
+    <header id="top-bar" class="top-bar" role="banner">
+      <div class="top-bar__inner">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+              <rect x="2" y="2" width="22" height="22" rx="5" stroke="currentColor" stroke-width="1.75"/>
+              <path d="M7 9.5h12M7 13.5h8M7 17.5h5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              <circle cx="18.5" cy="17" r="2.2" fill="var(--accent)"/>
+            </svg>
+          </span>
+          <div class="brand__text">
+            <span class="brand__title" id="brand-portfolio-title">Maren Halvorsen — Studio Folio</span>
+            <span class="brand__subtitle">Offline Creative Organizer</span>
+          </div>
+        </div>
+
+        <nav class="top-nav" aria-label="Primary workspace navigation">
+          <div class="mode-switch" role="tablist" aria-label="Workspace mode">
+            <button id="nav-studio-btn" class="nav-btn is-active" type="button" role="tab" aria-selected="true" data-mode-target="studio">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+                <rect x="9" y="9" width="5.5" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <span>Studio</span>
+            </button>
+            <button id="nav-showcase-btn" class="nav-btn" type="button" role="tab" aria-selected="false" data-mode-target="showcase">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="1.5" y="2.5" width="13" height="11" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M4.5 10.5l2.5-3 2 2.2 1.8-2 2.2 2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Showcase</span>
+            </button>
+          </div>
+
+          <div class="top-actions">
+            <span id="sync-status-pill" class="status-pill" data-status="offline" title="Peer-to-peer sync status">
+              <span class="status-pill__dot" aria-hidden="true"></span>
+              <span class="status-pill__label">Local Only</span>
+            </span>
+
+            <button id="nav-sync-btn" class="action-btn" type="button" aria-haspopup="dialog" aria-controls="sync-drawer-root">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M12.5 5.5A5 5 0 0 0 3.7 4.2M3.5 10.5a5 5 0 0 0 8.8 1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M12.8 2.8v2.8H10M3.2 13.2v-2.8H6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Group Sync</span>
+            </button>
+
+            <button id="nav-export-btn" class="action-btn action-btn--primary" type="button" aria-haspopup="dialog" aria-controls="export-modal-root">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5v7.5M5 5.5L8 2.5l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M2.5 10.5v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span>Share / Export</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content">
+      <!-- Studio Mode Root -->
+      <section id="studio-root" class="studio-root" aria-label="Portfolio Studio">
+        <div class="studio-shell">
+          <aside class="studio-sidebar" aria-label="Portfolio settings and collections">
+            <div class="panel-card">
+              <div class="panel-card__header">
+                <h2 class="panel-card__title">Import Works</h2>
+                <span class="badge">Offline AI</span>
+              </div>
+              <p class="panel-card__desc">Drop images, audio, poems, markdown, PDFs, or an entire folder. Everything stays on your device.</p>
+              <div class="import-dropzone" id="studio-import-zone" tabindex="0" role="button" aria-label="Drop files here or choose files to import">
+                <svg class="import-dropzone__icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M14 18V6m0 0l-4.5 4.5M14 6l4.5 4.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4.5 17.5v3a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+                </svg>
+                <span class="import-dropzone__label">Drop files or folders here</span>
+                <span class="import-dropzone__hint">PNG, JPG, WAV, MP3, TXT, MD, PDF</span>
+              </div>
+            </div>
+
+            <div class="panel-card" id="studio-collections-panel">
+              <div class="panel-card__header">
+                <h2 class="panel-card__title">Collections</h2>
+                <button type="button" class="text-btn" id="studio-new-collection-btn">+ New</button>
+              </div>
+              <ul class="collection-list" id="studio-collection-list">
+                <li class="collection-pill is-active">
+                  <span class="collection-pill__dot" style="background:#c45d3e"></span>
+                  <span class="collection-pill__name">All Works</span>
+                  <span class="collection-pill__count">9</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="panel-card" id="studio-appearance-panel">
+              <div class="panel-card__header">
+                <h2 class="panel-card__title">Layout &amp; Theme</h2>
+              </div>
+              <p class="panel-card__desc" id="studio-layout-suggestion">Suggested layout updates automatically from your content mix.</p>
+              <div class="layout-pills" id="studio-layout-picker" role="radiogroup" aria-label="Portfolio layout">
+                <button type="button" class="layout-pill is-active" data-layout-choice="editorial">Editorial</button>
+                <button type="button" class="layout-pill" data-layout-choice="gallery">Gallery</button>
+                <button type="button" class="layout-pill" data-layout-choice="minimal">Minimal</button>
+                <button type="button" class="layout-pill" data-layout-choice="cinematic">Cinematic</button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="studio-workspace" id="studio-workspace">
+            <div class="studio-toolbar">
+              <div>
+                <h1 class="studio-heading">Studio Organizer</h1>
+                <p class="studio-subheading">Auto-categorize, edit captions, reorder works, and preview your portfolio.</p>
+              </div>
+              <div class="studio-toolbar__actions">
+                <button type="button" class="btn-secondary" id="studio-theme-toggle-btn">Toggle Dark Mode</button>
+              </div>
+            </div>
+
+            <div class="studio-grid" id="studio-items-grid">
+              <article class="studio-empty-card">
+                <div class="studio-empty-card__art" aria-hidden="true">
+                  <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M13 29l7-8 6 6.5 4.5-4.5 5.5 6" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="17" cy="18.5" r="2.5" fill="var(--accent)"/>
+                  </svg>
+                </div>
+                <h2>Ready for your works</h2>
+                <p>Drop poems, paintings, sketches, field recordings, or PDFs anywhere on this page to auto-sort and caption them.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase Mode Root -->
+      <section id="showcase-root" class="showcase-root" data-layout="editorial" aria-label="Portfolio Showcase">
+        <div class="showcase-shell">
+          <header class="showcase-hero">
+            <p class="showcase-eyebrow">Selected Works</p>
+            <h1 class="showcase-title" id="showcase-hero-title">Maren Halvorsen — Studio Folio</h1>
+            <p class="showcase-bio" id="showcase-hero-bio">Poems, digital paintings, and electro-acoustic studies gathered into a single self-contained folio.</p>
+          </header>
+          <div class="showcase-filter-bar" id="showcase-filters" role="tablist" aria-label="Filter by collection"></div>
+          <div class="showcase-grid" id="showcase-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation (<= 768px, >= 44px targets) -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+      <button type="button" class="mobile-nav__btn is-active" data-mobile-action="studio">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="11.5" y="2.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="2.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="11.5" y="11.5" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <span>Studio</span>
+      </button>
+      <button type="button" class="mobile-nav__btn" data-mobile-action="showcase">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="2.5" y="3.5" width="15" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M5.5 13l3.2-3.8 2.6 2.8 2.2-2.4 2.8 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Showcase</span>
+      </button>
+      <button type="button" class="mobile-nav__btn" data-mobile-action="sync">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M15.5 7A6 6 0 0 0 4.8 5.2M4.5 13a6 6 0 0 0 10.7 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M16 3.5V7h-3.5M4 16.5V13h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Sync</span>
+      </button>
+      <button type="button" class="mobile-nav__btn" data-mobile-action="export">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3v9.5M6.2 6.8L10 3l3.8 3.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3.5 13v2.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Export</span>
+      </button>
+    </nav>
+
+    <!-- Full-Screen Drag & Drop Import Overlay -->
+    <div id="import-drop-overlay" class="drop-overlay" aria-hidden="true" role="dialog" aria-label="Drop files to import">
+      <div class="drop-overlay__card">
+        <div class="drop-overlay__ring" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <path d="M22 30V10m0 0l-7 7m7-7l7 7" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 27v5a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3v-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h2 class="drop-overlay__title">Drop works to add to your folio</h2>
+        <p class="drop-overlay__desc">Images, audio recordings, poems, markdown, PDFs, or folders — sorted and captioned automatically.</p>
+      </div>
+    </div>
+
+    <!-- Piece Lightbox / Media Player Root -->
+    <div id="lightbox-root" class="lightbox-root" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Work viewer"></div>
+
+    <!-- Share / Export Modal Root -->
+    <div id="export-modal-root" class="modal-root" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Share and export portfolio"></div>
+
+    <!-- P2P Group Sync Drawer Root -->
+    <aside id="sync-drawer-root" class="sync-drawer-root" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Peer-to-peer group sync">
+      <div class="sync-drawer__backdrop" data-sync-close></div>
+      <div class="sync-drawer__panel">
+        <header class="sync-drawer__header">
+          <div>
+            <h2 class="sync-drawer__title">Group Sync (P2P)</h2>
+            <p class="sync-drawer__subtitle">Direct device-to-device sync — no account, no server.</p>
+          </div>
+          <button type="button" class="icon-close-btn" id="sync-close-btn" aria-label="Close sync drawer">×</button>
+        </header>
+
+        <div class="sync-drawer__body">
+          <section class="sync-section">
+            <h3 class="sync-section__title">Room Code &amp; QR</h3>
+            <div class="sync-room-box">
+              <div id="sync-room-code-display" class="sync-room-code" aria-live="polite">------</div>
+              <div id="sync-qr-container" class="sync-qr-box" aria-label="QR code for pairing"></div>
+            </div>
+          </section>
+
+          <section class="sync-section">
+            <h3 class="sync-section__title">Join a Shared Folio</h3>
+            <div class="sync-join-row">
+              <input id="sync-join-input" class="input-field" type="text" placeholder="Enter room code" autocomplete="off" spellcheck="false">
+              <button id="sync-join-btn" class="btn-primary" type="button">Join</button>
+            </div>
+          </section>
+
+          <section class="sync-section" id="sync-webrtc-section">
+            <h3 class="sync-section__title">Manual Peer Signal</h3>
+            <p class="sync-section__hint">Exchange offer/answer codes when pairing across separate networks without a signaling server.</p>
+          </section>
+
+          <section class="sync-section">
+            <h3 class="sync-section__title">Paired Devices</h3>
+            <ul id="sync-paired-list" class="sync-paired-list">
+              <li class="sync-paired-empty">No paired devices yet.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Toast Notifications -->
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
